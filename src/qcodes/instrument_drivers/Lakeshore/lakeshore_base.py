@@ -2,7 +2,6 @@ import time
 from bisect import bisect
 from typing import TYPE_CHECKING, Any, ClassVar, Generic, Self
 
-import numpy as np
 from typing_extensions import TypeVar
 
 from qcodes import validators as vals
@@ -714,18 +713,16 @@ class LakeshoreBaseSensorChannel(InstrumentChannel):
         terms_in_number: list[int] = []
 
         # Sort the list of available_terms from largest to smallest
-        terms_left = np.sort(available_terms)[::-1]
+        terms_left: list[int] = sorted(available_terms, reverse=True)
 
         # Get rid of the terms that are bigger than the number because they
         # will obviously will not make it to the returned list; and also get
         # rid of '0' as it will make the loop below infinite
-        terms_left = np.array(
-            [term for term in terms_left if term <= number and term != 0]
-        )
+        terms_left = [term for term in terms_left if term <= number and term != 0]
 
         # Handle the special case of number being 0
         if number == 0:
-            terms_left = np.empty(0)
+            terms_left = []
             terms_in_number = [0]
 
         # Keep subtracting the largest term from `number`, and always update
@@ -736,7 +733,7 @@ class LakeshoreBaseSensorChannel(InstrumentChannel):
             term = terms_left[0]
             number -= term
             terms_in_number.append(term)
-            terms_left = terms_left[terms_left <= number]
+            terms_left = [term for term in terms_left if term <= number]
 
         return terms_in_number
 
