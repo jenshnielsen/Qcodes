@@ -12,8 +12,6 @@ from .constants import ChannelName, ChNr, MeasurementStatus, ModuleKind, SlotNr
 from .message_builder import MessageBuilder
 
 if TYPE_CHECKING:
-    from collections.abc import Sequence
-
     from .KeysightB1500_base import (
         KeysightB1500,
     )
@@ -251,7 +249,7 @@ def get_name_label_unit_of_impedance_model(
 #   it might make more sense to generate one for each **channel**
 
 
-def get_measurement_summary(status_array: "npt.NDArray | Sequence[str]") -> str:
+def get_measurement_summary(status_array: "npt.NDArray") -> str:
     unique_error_statuses = np.unique(status_array[status_array != "N"])
     if len(unique_error_statuses) > 0:
         summary = " ".join(

@@ -122,7 +122,7 @@ def _rows_from_datapoints(inputsetpoints: npt.NDArray) -> npt.NDArray:
     temp, inds, count = np.unique(setpoints, return_index=True, return_counts=True)
     num_repeats_array = np.unique(count)
     if len(num_repeats_array) == 1 and count.sum() == len(inputsetpoints):
-        return np.tile(temp, (num_repeats_array[0], 1))
+        return np.tile(temp, (int(num_repeats_array[0]), 1))
     else:
         rows.append(temp)
         setpoints = np.delete(setpoints, inds)

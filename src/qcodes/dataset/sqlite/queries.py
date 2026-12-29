@@ -447,7 +447,7 @@ def _get_offset_limit_for_callback(
     if nb_row >= 100:
         # Using linspace with dtype=int ensure of having an array finishing
         # by max_id
-        offset: npt.NDArray[np.int32] = np.linspace(
+        offset: npt.NDArray[np.integer] = np.linspace(
             0, max_id, int(100 / config.dataset.callback_percent) + 1, dtype=int
         )
 
