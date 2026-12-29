@@ -107,9 +107,7 @@ def test_datasaver_multidimarrayparameter_as_array(
             else:
                 raise RuntimeError(f"Unexpected datadict item {datadict['name']}")
             expected_data = expected_data.reshape(expected_shape)
-            # ty infers the dtype of the tiled setpoints as generic[object]
-            # rather than as unknown, since array_param is not typed
-            assert_allclose(datadict["data"], expected_data)  # type: ignore[ty:no-matching-overload]
+            assert_allclose(datadict["data"], expected_data)
 
 
 @pytest.mark.parametrize("bg_writing", [True, False])
@@ -166,9 +164,7 @@ def test_datasaver_multidimarrayparameter_as_numeric(
                 expected_data = inserted_data.ravel()
             else:
                 raise RuntimeError(f"Unexpected datadict item {datadict['name']}")
-            # ty infers the dtype of the tiled setpoints as generic[object]
-            # rather than as unknown, since array_param is not typed
-            assert_allclose(datadict["data"], expected_data)  # type: ignore[ty:no-matching-overload]
+            assert_allclose(datadict["data"], expected_data)
 
 
 @settings(

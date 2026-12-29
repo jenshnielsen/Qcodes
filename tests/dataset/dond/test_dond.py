@@ -16,6 +16,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pytest
 from hypothesis import HealthCheck, given, settings
+from numpy.testing import assert_array_equal
 from opentelemetry import trace
 from pytest import FixtureRequest, LogCaptureFixture
 
@@ -506,7 +507,7 @@ def test_dond_0d_output_data(_param: Parameter[int]) -> None:
     assert isinstance(data, DataSetProtocol)
     assert data.description.interdeps.names == (_param.name,)
     loaded_data = data.get_parameter_data()["simple_parameter"]["simple_parameter"]
-    assert loaded_data == np.array([_param.get()])
+    assert_array_equal(loaded_data, np.array([_param.get()]))
 
 
 @pytest.mark.usefixtures("experiment")

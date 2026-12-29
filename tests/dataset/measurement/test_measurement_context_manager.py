@@ -2370,12 +2370,15 @@ def test_datasaver_multi_parameters_scalar(
     assert datasaver.points_written == 2
     ds = load_by_id(datasaver.run_id)
     assert isinstance(ds, DataSet)
-    assert ds.get_parameter_data()["dummy_channel_inst_ChanA_thisparam"][
-        "dummy_channel_inst_ChanA_thisparam"
-    ] == np.array([[0]])
-    assert ds.get_parameter_data()["dummy_channel_inst_ChanA_thatparam"][
+    parameter_data = ds.get_parameter_data()
+    that_array = parameter_data["dummy_channel_inst_ChanA_thatparam"][
         "dummy_channel_inst_ChanA_thatparam"
-    ] == np.array([[1]])
+    ]
+    this_array = parameter_data["dummy_channel_inst_ChanA_thisparam"][
+        "dummy_channel_inst_ChanA_thisparam"
+    ]
+    assert_array_equal(this_array, np.array([0.0]))
+    assert_array_equal(that_array, np.array([1.0]))
 
 
 @pytest.mark.parametrize("bg_writing", [True, False])

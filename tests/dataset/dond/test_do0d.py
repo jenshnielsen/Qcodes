@@ -6,6 +6,7 @@ import numpy as np
 import pytest
 import xarray as xr
 from hypothesis import HealthCheck, given, settings
+from numpy.testing import assert_array_equal
 
 from qcodes import config, validators
 from qcodes.dataset import do0d, new_experiment
@@ -118,7 +119,7 @@ def test_do0d_output_data(_param: "Parameter[int]") -> None:
     data = exp[0]
     assert data.description.interdeps.names == (_param.name,)
     loaded_data = data.get_parameter_data()["simple_parameter"]["simple_parameter"]
-    assert loaded_data == np.array([_param.get()])
+    assert_array_equal(loaded_data, np.array([_param.get()]))
 
 
 @pytest.mark.usefixtures("experiment")
