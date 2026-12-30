@@ -513,7 +513,9 @@ class RohdeSchwarzZNBChannel(InstrumentChannel["RohdeSchwarzZNBBase"]):
             # The instrument returns e.g. 1.5 for a bandwidth of 1.5 Hz
             get_parser=float,
             vals=vals.Enum(
-                *np.append(10**6, np.kron([1, 1.5, 2, 3, 5, 7], 10 ** np.arange(6)))
+                *np.append(
+                    np.array([10**6]), np.kron([1, 1.5, 2, 3, 5, 7], 10 ** np.arange(6))
+                )
             ),
             docstring="Measurement bandwidth of the IF filter. "
             "The inverse of this sets the integration "
