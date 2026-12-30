@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import logging
+import math
+import operator
 import time
 from collections import defaultdict
 from collections.abc import Callable, Iterable, Sequence
@@ -1289,22 +1291,23 @@ class AMIModel4303D(Instrument):
         self.log.debug("Simultaneous ramp: returning from the ramp call")
 
     def _perform_default_ramp(self, values: tuple[float, float, float]) -> None:
-        operators: tuple[Callable[[float, float], bool], ...] = (np.less, np.greater)
-        for operator in operators:
+        operators = (operator.lt, operator.gt)
+        for my_operator in operators:
             # First ramp the coils that are decreasing in field strength.
             # This will ensure that we are always in a safe region as
             # far as the quenching of the magnets is concerned
-            for name, value in zip(["x", "y", "z"], values):
-                instrument = getattr(self, f"_instrument_{name}")
+            for instrument, value in zip(
+                [self._instrument_x, self._instrument_y, self._instrument_z], values
+            ):
                 current_actual = instrument.field()
 
                 # If the new set point is practically equal to the
                 # current one then do nothing
-                if np.isclose(value, current_actual, rtol=0, atol=1e-8):
+                if math.isclose(value, current_actual, rel_tol=0, abs_tol=1e-8):
                     continue
                 # evaluate if the new set point is smaller or larger
                 # than the current value
-                if not operator(abs(value), abs(current_actual)):
+                if not my_operator(abs(value), abs(current_actual)):
                     continue
 
                 instrument.set_field(
